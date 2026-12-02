@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented here. The package follows [semantic versioning](https://semver.org).
 
+## 0.2.1
+
+- Cache keys are SHA-256 instead of a 64-bit hash, so a chosen search can't collide with another search's kept answer. Answers cached by earlier versions are fetched once more.
+
 ## 0.2.0
 
 - Tools for AI agents through `mcp-for-laravel-rust`: `geocoder_search`, `geocoder_reverse`.

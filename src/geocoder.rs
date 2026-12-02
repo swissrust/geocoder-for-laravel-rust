@@ -1,3 +1,4 @@
+use sha2::{Digest, Sha256};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -46,7 +47,7 @@ impl Geocoder {
 
         let config = &self.0.config;
         let key = format!(
-            "geocoder:search:{:016x}",
+            "geocoder:search:{}",
             fingerprint_of(&[
                 &query,
                 &limit.to_string(),
@@ -83,7 +84,7 @@ impl Geocoder {
         let (latitude, longitude) = (format!("{latitude:.6}"), format!("{longitude:.6}"));
         let language = self.0.config.language.as_deref().unwrap_or_default();
         let key = format!(
-            "geocoder:reverse:{:016x}",
+            "geocoder:reverse:{}",
             fingerprint_of(&[&latitude, &longitude, language])
         );
         if let Some(places) = self.cached(&key).await? {
@@ -181,19 +182,19 @@ fn normalized(query: &str) -> String {
         .to_lowercase()
 }
 
-/// FNV-1a, because a cache key must stay the same across restarts and Rust versions, which the
-/// standard library's hasher doesn't promise.
-fn fingerprint_of(parts: &[&str]) -> u64 {
-    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-
+/// SHA-256, so nobody who chooses what is searched can aim at the kept answer of another
+/// search. Each part is followed by its end, so `ab`, `c` isn't `a`, `bc`.
+fn fingerprint_of(parts: &[&str]) -> String {
+    let mut hash = Sha256::new();
     for part in parts {
-        for byte in part.bytes().chain([0]) {
-            hash ^= u64::from(byte);
-            hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
-        }
+        hash.update(part.as_bytes());
+        hash.update([0]);
     }
 
-    hash
+    hash.finalize()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 #[cfg(test)]
