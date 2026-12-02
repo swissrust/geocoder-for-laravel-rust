@@ -43,6 +43,7 @@ mod nominatim;
 mod place;
 mod provider;
 mod throttle;
+mod tools;
 
 pub use config::GeocoderConfig;
 pub use place::{Address, Bounds, Place};

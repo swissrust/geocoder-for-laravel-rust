@@ -144,6 +144,22 @@ The [usage policy](https://operations.osmfoundation.org/policies/nominatim/) of 
 - **No autocomplete.** Don't geocode while a person types.
 - **No bulk imports.** The server is run on donations for occasional lookups. To geocode a large database, [install Nominatim yourself](https://nominatim.org/release-docs/latest/admin/Installation/) or use a commercial provider that runs it, and set `GEOCODER_URL`.
 
+## AI agents
+
+With [MCP for Laravel Rust](https://github.com/swissrust/mcp-for-laravel-rust) in your application, Claude Code and other agents can use the package:
+
+```sh
+cargo add mcp-for-laravel-rust
+laravel mcp:install
+```
+
+| Tool | |
+| --- | --- |
+| `geocoder_search` | Finds the coordinates and address of a place |
+| `geocoder_reverse` | Finds the address at coordinates |
+
+`mcp:install` also writes a [skill](skills/geocoder/SKILL.md) that tells coding agents how to use this package.
+
 ## Testing your application
 
 The package sends its requests with the framework's HTTP client, so your tests fake them like any other:

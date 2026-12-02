@@ -824,9 +824,10 @@ dependencies = [
 
 [[package]]
 name = "geocoder-for-laravel-rust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "laravel-rust",
+ "mcp-for-laravel-rust",
  "serde",
  "serde_json",
  "tokio",
@@ -2049,6 +2050,16 @@ name = "maybe-owned"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4facc753ae494aeb6e3c22f839b158aebd4f9270f55cd3c79906c45476c47ab4"
+
+[[package]]
+name = "mcp-for-laravel-rust"
+version = "0.1.0"
+dependencies = [
+ "laravel-rust",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "md-5"

@@ -23,6 +23,8 @@ impl ServiceProvider for GeocoderServiceProvider {
 
     fn register(&self, app: &mut Registrar) {
         app.discover(env!("CARGO_CRATE_NAME"));
+        crate::tools::register();
+        mcp::skill("geocoder", include_str!("../skills/geocoder/SKILL.md"));
 
         let config = app.config().section::<GeocoderConfig>().clone();
         let application = format!("{} ({})", app.config().app.name, app.config().app.url);
