@@ -158,6 +158,8 @@ laravel mcp:install
 | `geocoder_search` | Finds the coordinates and address of a place |
 | `geocoder_reverse` | Finds the address at coordinates |
 
+A caller with a token of its own (`MCP_TOKENS`) needs an ability for these tools: `geocoder.read` for `geocoder_search`, `geocoder_reverse`. The owner of `MCP_TOKEN` and `mcp:serve` at the terminal may call them all. One caller may call `geocoder_search` and `geocoder_reverse` 60 times a minute.
+
 `mcp:install` also writes a [skill](skills/geocoder/SKILL.md) that tells coding agents how to use this package.
 
 ## Testing your application

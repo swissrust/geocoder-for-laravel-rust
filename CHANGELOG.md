@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The package follows [semantic versioning](https://semver.org).
 
+## 1.1.0
+
+- The tools for agents need an ability from callers with a token of their own: `geocoder.read` for `geocoder_search`, `geocoder_reverse`. Nothing changes for `MCP_TOKEN` and for `mcp:serve`.
+- One caller may call `geocoder_search` and `geocoder_reverse` 60 times a minute.
+- Needs MCP for Laravel Rust 1.2.
+
 ## 1.0.1
 
 The first version numbered as stable. An audit of the package found nothing to fix.

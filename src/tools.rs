@@ -12,6 +12,8 @@ pub(crate) fn register() {
         )
         .text("query", "The address or place, such as `Bahnhofstrasse 1, Zürich`.")
         .optional_number("limit", "How many matches at most, up to 10. 3 when left out.")
+        .requires("geocoder.read")
+        .limit(60, std::time::Duration::from_secs(60))
         .handle(|arguments| async move {
             let query = arguments["query"].as_str().unwrap_or_default();
             let limit = arguments["limit"].as_u64().unwrap_or(3).clamp(1, 10) as usize;
@@ -25,6 +27,8 @@ pub(crate) fn register() {
         Tool::new("geocoder_reverse", "Finds the address at coordinates, with OpenStreetMap's Nominatim.")
             .number("latitude", "The latitude, in degrees.")
             .number("longitude", "The longitude, in degrees.")
+            .requires("geocoder.read")
+            .limit(60, std::time::Duration::from_secs(60))
             .handle(|arguments| async move {
                 let (Some(latitude), Some(longitude)) = (arguments["latitude"].as_f64(), arguments["longitude"].as_f64())
                 else {
